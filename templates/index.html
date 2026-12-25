@@ -1,0 +1,108 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Abdulloh | Python Developer{% endblock %}
+
+{% block content %}
+
+<section class="hero" id="home">
+    <div class="container hero-content">
+        <div class="flag-line"></div>
+        <p class="welcome">ASSALOMU ALAYKUM!</p>
+        <h1>Men <span>Abdulloh</span>man</h1>
+        <h2>Young Python Developer</h2>
+        <p class="hero-text">
+            AI va IT olamiga xush kelibsiz.
+            Men yangi texnologiyalarni o‘rganaman
+            va o‘z loyihalarimni yarataman.
+        </p>
+        <a href="#projects" class="main-btn">Loyihalarimni ko‘rish</a>
+    </div>
+</section>
+
+<section class="about section" id="about">
+    <div class="container">
+        <h2 class="section-title">Men haqimda</h2>
+        <div class="info-card">
+            <h3>ABDULLOH</h3>
+            <p>
+                Mening ismim Abdulloh. Men Toshkent shahrida yashayman.
+                AI va IT sohalariga qiziqaman. Python dasturlash tilini
+                o‘rganaman va turli loyihalar yarataman.
+            </p>
+            <p><strong>Manzil:</strong> Tashkent, Uzbekistan 🇺🇿</p>
+            <p><strong>Yo‘nalish:</strong> Python Development, AI & IT</p>
+        </div>
+    </div>
+</section>
+
+<section class="skills section" id="skills">
+    <div class="container">
+        <h2 class="section-title">Mening ko‘nikmalarim</h2>
+        <div class="cards">
+            <div class="info-card">
+                <h3>Python</h3>
+                <p>Dasturlash va turli dasturlar yaratish.</p>
+            </div>
+            <div class="info-card">
+                <h3>AI & IT</h3>
+                <p>Sun’iy intellekt va yangi texnologiyalar.</p>
+            </div>
+            <div class="info-card">
+                <h3>Django</h3>
+                <p>Web saytlar yaratish.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="projects section" id="projects">
+    <div class="container">
+        <h2 class="section-title">Mening loyihalarim</h2>
+        <div class="cards">
+            {% for project in projects %}
+            <div class="info-card">
+                {% if project.image %}
+                    <img src="{{ project.image.url }}" alt="{{ project.title }}">
+                {% endif %}
+                <h3>{{ project.title }}</h3>
+                <p>{{ project.description }}</p>
+                <p>{{ project.tags }}</p>
+            </div>
+            {% empty %}
+            <div class="info-card">
+                <h3>Telegram Bot</h3>
+                <p>Telegram uchun yaratilgan bot loyihasi.</p>
+            </div>
+            <div class="info-card">
+                <h3>Super Mario</h3>
+                <p>Python va Pygame yordamida yaratilgan o‘yin.</p>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<section class="goal section">
+    <div class="container">
+        <h2 class="section-title">Mening orzum</h2>
+        <p>Ota-onamning barcha orzularini amalga oshirish
+           va kelajakda professional dasturchi bo‘lish.</p>
+    </div>
+</section>
+
+<section class="contact section" id="contact">
+    <div class="container">
+        <h2 class="section-title">Bog‘lanish</h2>
+
+        <form method="POST">
+            {% csrf_token %}
+            <input type="text" name="name" placeholder="Ismingiz" required>
+            <input type="email" name="email" placeholder="Email manzilingiz" required>
+            <textarea name="message" placeholder="Xabaringiz" required></textarea>
+            <button type="submit" class="main-btn">Xabar yuborish</button>
+        </form>
+    </div>
+</section>
+
+{% endblock %}

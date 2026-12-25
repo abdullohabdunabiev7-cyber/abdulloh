@@ -1,0 +1,273 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #071426;
+    color: white;
+}
+
+.container {
+    width: 90%;
+    max-width: 1150px;
+    margin: auto;
+}
+
+.header {
+    background: #091b31;
+    padding: 22px 0;
+    border-bottom: 2px solid #16a8e8;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+.logo {
+    color: white;
+    font-size: 25px;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.logo span {
+    color: #20b5ec;
+}
+
+nav {
+    display: flex;
+    gap: 22px;
+    flex-wrap: wrap;
+}
+
+nav a {
+    color: #dceaf5;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    color: #20b5ec;
+}
+
+.hero {
+    min-height: 600px;
+    display: flex;
+    align-items: center;
+    background:
+        radial-gradient(circle at 80% 40%, #075b85 0%, transparent 35%),
+        linear-gradient(135deg, #071426, #0b2945);
+}
+
+.hero-content {
+    padding: 90px 0;
+    animation: appear 1s ease;
+}
+
+.flag-line {
+    width: 100px;
+    height: 5px;
+    background: linear-gradient(
+        to right,
+        #168de0 33%,
+        white 33% 66%,
+        #20bd76 66%
+    );
+    margin-bottom: 30px;
+    border-radius: 10px;
+}
+
+.welcome {
+    color: #25b8ed;
+    letter-spacing: 4px;
+    margin-bottom: 20px;
+    font-weight: bold;
+}
+
+.hero h1 {
+    font-size: clamp(42px, 7vw, 75px);
+    margin-bottom: 15px;
+}
+
+.hero h1 span {
+    color: #20b5ec;
+}
+
+.hero h2 {
+    color: #36c88a;
+    font-size: 27px;
+    margin-bottom: 20px;
+}
+
+.hero-text {
+    color: #bdcddd;
+    max-width: 600px;
+    line-height: 1.8;
+    margin-bottom: 30px;
+}
+
+.main-btn {
+    display: inline-block;
+    background: linear-gradient(90deg, #078bd4, #16b8a0);
+    color: white;
+    border: none;
+    padding: 15px 25px;
+    border-radius: 10px;
+    font-size: 15px;
+    text-decoration: none;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.main-btn:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 25px #078bd455;
+}
+
+.section {
+    padding: 85px 0;
+}
+
+.section-title {
+    font-size: 35px;
+    text-align: center;
+    margin-bottom: 45px;
+}
+
+.section-title::after {
+    content: "";
+    display: block;
+    width: 65px;
+    height: 4px;
+    background: #20b5ec;
+    margin: 15px auto 0;
+    border-radius: 10px;
+}
+
+.info-card {
+    background: #102943;
+    padding: 30px;
+    border: 1px solid #1b5273;
+    border-radius: 18px;
+    transition: 0.3s;
+}
+
+.info-card:hover {
+    transform: translateY(-7px);
+    border-color: #20b5ec;
+    box-shadow: 0 10px 30px #0005;
+}
+
+.info-card h3 {
+    color: #35c994;
+    font-size: 23px;
+    margin-bottom: 15px;
+}
+
+.info-card p {
+    color: #c6d7e6;
+    line-height: 1.8;
+    margin-bottom: 10px;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 25px;
+}
+
+.projects .info-card img {
+    width: 100%;
+    border-radius: 12px;
+    margin-bottom: 15px;
+}
+
+.goal {
+    text-align: center;
+    background: linear-gradient(135deg, #0a3550, #07543e);
+}
+
+.goal p {
+    font-size: 21px;
+    line-height: 1.8;
+    color: #e2f7ee;
+}
+
+.contact form {
+    max-width: 600px;
+    margin: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.contact input,
+.contact textarea {
+    width: 100%;
+    padding: 16px;
+    background: #102943;
+    color: white;
+    border: 1px solid #1b5273;
+    border-radius: 10px;
+    outline: none;
+    font-size: 15px;
+}
+
+.contact textarea {
+    min-height: 150px;
+    resize: vertical;
+}
+
+.contact input:focus,
+.contact textarea:focus {
+    border-color: #20b5ec;
+}
+
+footer {
+    background: #050e1a;
+    text-align: center;
+    padding: 25px;
+    color: #9eb4c8;
+    border-top: 2px solid #168de0;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (max-width: 750px) {
+    .navbar {
+        flex-direction: column;
+    }
+
+    nav {
+        justify-content: center;
+        gap: 15px;
+    }
+
+    .hero {
+        min-height: 500px;
+    }
+
+    .section {
+        padding: 60px 0;
+    }
+}
