@@ -1,0 +1,34 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Abdulloh | Portfolio{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+
+<header class="header">
+    <div class="container navbar">
+        <a href="/" class="logo">ABDULLOH<span>.</span></a>
+
+        <nav>
+            <a href="#home">Bosh sahifa</a>
+            <a href="#about">Men haqimda</a>
+            <a href="#skills">Ko‘nikmalar</a>
+            <a href="#projects">Loyihalar</a>
+            <a href="#contact">Bog‘lanish</a>
+        </nav>
+    </div>
+</header>
+
+{% block content %}{% endblock %}
+
+<footer>
+    <p>© 2026 ABDULLOH | Barcha huquqlar himoyalangan</p>
+</footer>
+
+</body>
+</html>
